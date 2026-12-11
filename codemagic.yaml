@@ -3,13 +3,15 @@ workflows:
     name: iOS App Store Release
     max_build_duration: 120
     instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: streetride
     environment:
       flutter: stable
       xcode: latest
       cocoapods: default
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.streetrideplus.streetride
+        bundle_identifier: com.mycompany.streetride
     scripts:
       - name: Get Flutter packages
         script: flutter pub get
