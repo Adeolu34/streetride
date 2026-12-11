@@ -17,9 +17,12 @@ workflows:
         script: flutter pub get
       - name: Install CocoaPods
         script: find . -name "Podfile" -execdir pod install \;
+      - name: Set up code signing
+        script: xcode-project use-profiles
       - name: Build iOS release IPA
         script: |
           flutter build ipa --release \
+            --build-number=$(($(app-store-connect get-latest-app-store-build-number "com.mycompany.streetride" || echo 0) + 1)) \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
